@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Happy New Year 2027</title>
+ 
+ <style>
+  * {
+   box-sizing: border-box;
+  }
+  
+  body {
+   margin: 0;
+   font-family: Arial, sans-serif;
+   background: #050505;
+   color: white;
+   text-align: center;
+  }
+  
+  .screen {
+   display: none;
+   min-height: 100vh;
+   padding: 35px 18px;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   background: radial-gradient(circle, #29200b, #050505 70%);
+  }
+  
+  .screen.active {
+   display: flex;
+  }
+  
+  h1 {
+   color: #ffd700;
+   font-size: 35px;
+   margin-bottom: 18px;
+   text-shadow: 0 0 15px #b8860b;
+  }
+  
+  h2 {
+   color: #ffd700;
+   font-size: 27px;
+  }
+  
+  p {
+   font-size: 18px;
+   line-height: 1.6;
+   max-width: 600px;
+  }
+  
+  button {
+   margin-top: 25px;
+   padding: 14px 27px;
+   border: 2px solid #ffd700;
+   border-radius: 30px;
+   background: #ffd700;
+   color: #111;
+   font-size: 16px;
+   font-weight: bold;
+   cursor: pointer;
+  }
+  
+  button:hover {
+   background: transparent;
+   color: #ffd700;
+  }
+  
+  .gold {
+   color: #ffd700;
+  }
+  
+  .videos {
+   width: 100%;
+   max-width: 650px;
+   display: flex;
+   flex-direction: column;
+   gap: 18px;
+   margin-top: 20px;
+  }
+  
+  .videos video {
+   width: 100%;
+   max-height: 260px;
+   border: 2px solid #ffd700;
+   border-radius: 15px;
+   background: black;
+  }
+  
+  .final-text {
+   color: #ffd700;
+   font-size: 22px;
+   margin-top: 35px;
+  }
+  
+  @media (max-width: 480px) {
+   h1 {
+    font-size: 29px;
+   }
+   
+   p {
+    font-size: 16px;
+   }
+  }
+ </style>
+</head>
+
+<body>
+ 
+ <!-- SCREEN 1 -->
+ <section class="screen active" id="s1">
+  <h1>✨ A Special Surprise ✨</h1>
+  <p>Something beautiful is waiting for you.</p>
+  <button onclick="next(2)">OPEN YOUR SURPRISE ❤️</button>
+ </section>
+ 
+ <!-- SCREEN 2 -->
+ <section class="screen" id="s2">
+  <h1>🎉 Happy New Year 2027 🎉</h1>
+  <h2>Welcome 2027</h2>
+  <p>
+   A new year means new hopes, new dreams,
+   new opportunities and beautiful beginnings.
+  </p>
+  <button onclick="next(3)">CONTINUE →</button>
+ </section>
+ 
+ <!-- SCREEN 3 -->
+ <section class="screen" id="s3">
+  <h1>This Year's Memories</h1>
+  <p>Beautiful moments, unforgettable memories ❤️</p>
+  
+  <div class="videos">
+   <video controls playsinline preload="metadata">
+    <source src="videos/video1.mp4" type="video/mp4">
+    Your browser does not support video.
+   </video>
+   
+   <video controls playsinline preload="metadata">
+    <source src="videos/video2.mp4" type="video/mp4">
+    Your browser does not support video.
+   </video>
+   
+   <video controls playsinline preload="metadata">
+    <source src="videos/video3.mp4" type="video/mp4">
+    Your browser does not support video.
+   </video>
+  </div>
+  
+  <button onclick="next(4)">CONTINUE →</button>
+ </section>
+ 
+ <!-- SCREEN 4 -->
+ <section class="screen" id="s4">
+  <h1>Best Wishes ✨</h1>
+  <p>
+   May this year bring happiness, success,
+   peace and countless beautiful moments
+   into your life.
+  </p>
+  <h2>Stay Blessed ❤️</h2>
+  <button onclick="next(5)">CONTINUE →</button>
+ </section>
+ 
+ <!-- SCREEN 5 -->
+ <section class="screen" id="s5">
+  <h1>Thank You ❤️</h1>
+  <p>
+   Thank you for being a part of these
+   beautiful memories.
+  </p>
+  <p class="gold">Wishing you a wonderful year ahead!</p>
+  <button onclick="next(6)">FINAL SURPRISE →</button>
+ </section>
+ 
+ <!-- SCREEN 6 -->
+ <section class="screen" id="s6">
+  <h1>🎆 Happy New Year 2027 🎆</h1>
+  <h2>May All Your Dreams Come True</h2>
+  <p>Keep smiling and keep shining!</p>
+  
+  <div class="final-text">
+   With Love,<br>
+   Abdul Raziq ❤️
+  </div>
+ </section>
+ 
+ <script>
+  function next(number) {
+   document.querySelectorAll(".screen").forEach(function(screen) {
+    screen.classList.remove("active");
+    
+    // Stop videos when leaving a screen
+    screen.querySelectorAll("video").forEach(function(video) {
+     video.pause();
+    });
+   });
+   
+   document.getElementById("s" + number).classList.add("active");
+   window.scrollTo(0, 0);
+  }
+ </script>
+ 
+</body>
+
+</html>
